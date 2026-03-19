@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMS Noida</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+</head>
+<script>
+function toggleMenu(){
+    document.querySelector("nav ul").classList.toggle("show");
+}
+</script>
+<body>
+
+<!-- ================= HEADER ================= -->
+
+
+<section class="header">
+    <nav>
+    <a href="index.html">
+        <img src="images/logo.jpeg" alt="IMS Logo" class="logo">
+    </a>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links" id="navLinks">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Admin</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+    <div class="text-box">
+        <h1>Welcome to IMS Noida</h1>
+        <p>Striving for excellence in education, leadership and innovation.</p>
+        <a href="#about" class="hero-btn">Explore More</a>
+    </div>
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+    <h1>About IMS Noida</h1>
+
+    <div class="row">
+        <div class="about-col">
+            <p>
+                IMS Noida is committed to academic excellence, innovation,
+                and leadership. We nurture talent and prepare students for
+                global careers with industry-focused education and modern
+                infrastructure.
+            </p>
+        </div>
+
+        <div class="about-col">
+            <img src="images/meeting.jpg" alt="Management">
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= COURSES ================= -->
+<section class="course" id="course">
+    <h1>Courses We Offer</h1>
+
+    <div class="row">
+        <div class="course-col">
+            <h3>BBA</h3>
+            <p>Build strong business and management foundations.</p>
+        </div>
+
+        <div class="course-col">
+            <h3>MBA</h3>
+            <p>Advanced leadership and professional growth.</p>
+        </div>
+
+        <div class="course-col">
+            <h3>BCA</h3>
+            <p>Modern computer science and IT education.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= FACILITIES ================= -->
+<section class="facilities" id="facilities">
+    <h1>Our Facilities</h1>
+
+    <div class="row">
+        <div class="facilities-col">
+            <h3>Modern Library</h3>
+            <p>Thousands of books and digital learning resources.</p>
+        </div>
+
+        <div class="facilities-col">
+            <h3>Sports Complex</h3>
+            <p>Indoor and outdoor sports for overall development.</p>
+        </div>
+
+        <div class="facilities-col">
+            <h3>Hostel</h3>
+            <p>Safe and comfortable accommodation.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= CONTACT / CTA ================= -->
+<section class="cta" id="contact">
+    <h1>Admissions Open – Apply Now</h1>
+    <a href="#" class="hero-btn">CONTACT US</a>
+</section>
+<section class="testimonials">
+    <h1>What Our Students Say</h1>
+
+    <div class="row">
+        <div class="testimonial-col">
+            <p>"IMS gave me confidence and strong career support."</p>
+            <h3>- Chahit Pokhriyal</h3>
+        </div>
+
+        <div class="testimonial-col">
+            <p>"Great faculty and amazing campus environment."</p>
+            <h3>- code group</h3>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<section class="footer">
+    <h4>IMS Noida</h4>
+    <p>Follow us on</p>
+    <div class="social">
+        <a href="#">Facebook</a> |
+        <a href="#">Instagram</a> |
+        <a href="#">LinkedIn</a>
+    </div>
+    <p>© 2026 IMS Noida. All rights reserved.</p>
+</section>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+      duration: 1000,
+      once: true
+  });
+</script>
+
+</body>
+</html>
+<section class="gallery">
+    <h1>Campus Gallery</h1>
+    <div class="row">
+        <img src="images/meeting.jpg" width="300">
+        <img src="images/meeting.jpg" width="300">
+        <img src="images/meeting.jpg" width="300">
+    </div>
+</section>

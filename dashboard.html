@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="admin-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>IMS Admin</h2>
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Messages</a></li>
+            <li><a href="#">Students</a></li>
+            <li><a href="#">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="topbar">
+            <h1>Dashboard</h1>
+        </div>
+
+        <!-- Cards -->
+        <div class="cards">
+            <div class="card">
+                <h3>Total Messages</h3>
+                <p id="totalMessages">0</p>
+            </div>
+            <div class="card">
+                <h3>Total Students</h3>
+                <p>120</p>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <h2>Contact Enquiries</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody id="data"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+fetch("http://localhost:3000/admin/messages")
+.then(res => res.json())
+.then(msgs => {
+    document.getElementById("totalMessages").innerText = msgs.length;
+
+    let rows = "";
+    msgs.forEach(m => {
+        rows += `
+        <tr>
+            <td>${m.name}</td>
+            <td>${m.email}</td>
+            <td>${m.message}</td>
+        </tr>`;
+    });
+    document.getElementById("data").innerHTML = rows;
+});
+</script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+      duration: 1000,
+      once: true
+  });
+</script>
+
+</body>
+</html>

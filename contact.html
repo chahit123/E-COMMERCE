@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - IMS Noida</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- =============== SUB HEADER =============== -->
+<section class="sub-header contact-header">
+   <nav>
+    <a href="index.html">
+        <img src="images/logo.jpeg" alt="IMS Logo" class="logo">
+    </a>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links" id="navLinks">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Admin</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+    <h1>Contact Us</h1>
+</section>
+
+
+<!-- =============== CONTACT INFO =============== -->
+<section class="contact">
+    <div class="row">
+        <div class="contact-col">
+            <h3>Address</h3>
+            <p>IMS Noida, Sector 62, Noida, Uttar Pradesh, India</p>
+
+            <h3>Phone</h3>
+            <p>+91 92XXXXXXX</p>
+
+            <h3>Email</h3>
+            <p>info@imsnoida.com</p>
+        </div>
+
+
+        <!-- =============== FORM =============== -->
+        <div class="contact-col">
+            <form id = "contactForm">
+                 <input type="text" placeholder="Your Name" id="name" required>
+                 <input type="email" placeholder="Your Email" id="email" required>
+                 <input type="text" placeholder="Subject" id="subject" required>
+                 <textarea placeholder="Message" id="message" required></textarea>
+                 <button type="submit" class="hero-btn">Send Message</button>
+              </form>
+        </div>
+    </div>
+</section>
+
+
+<!-- =============== FOOTER =============== -->
+<section class="footer">
+    <h4>IMS Noida</h4>
+    <p>© 2026 IMS Noida. All rights reserved.</p>
+</section>
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        subject: document.getElementById("subject").value,
+        message: document.getElementById("message").value
+    };
+
+    const res = await fetch("http://localhost:3000/contact", {
+
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const msg = await res.text();
+    alert(msg);
+});
+</script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+      duration: 1000,
+      once: true
+  });
+</script>
+
+</body>
+</html>
